@@ -19,3 +19,20 @@ steps:
 
     Write-Host "Website files found successfully!"
   displayName: "Check website files"
+
+- task: CopyFiles@2
+  displayName: "Copy website files"
+  inputs:
+    SourceFolder: '$(Build.SourcesDirectory)'
+    Contents: |
+      index.html
+      madinah.jpg
+    TargetFolder: '$(Build.ArtifactStagingDirectory)'
+    CleanTargetFolder: true
+
+- task: PublishPipelineArtifact@1
+  displayName: "Publish website artifact"
+  inputs:
+    targetPath: '$(Build.ArtifactStagingDirectory)'
+    artifact: 'website-files'
+    publishLocation: 'pipeline'

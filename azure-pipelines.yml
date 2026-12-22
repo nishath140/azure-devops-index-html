@@ -1,0 +1,21 @@
+
+trigger:
+- main
+
+pool:
+  name: SelfHosted-Lab-Pool
+
+steps:
+- powershell: |
+    Write-Host "Checking website files..."
+
+    if (!(Test-Path "index.html")) {
+        throw "index.html file not found!"
+    }
+
+    if (!(Test-Path "madinah.jpg")) {
+        throw "madinah.jpg file not found!"
+    }
+
+    Write-Host "Website files found successfully!"
+  displayName: "Check website files"
